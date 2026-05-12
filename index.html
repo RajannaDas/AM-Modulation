@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM Signal Toolbox | Educational Simulator</title>
+    <meta name="description" content="Amplitude Modulation educational toolbox for students. Learn, simulate, and analyze AM signals with an AI tutor.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel">
+            <div class="logo-container">
+                <div class="logo-pulse"></div>
+                <h1>AM Signal <span>Toolbox</span></h1>
+            </div>
+            <p>Learn, Simulate, Calculate & Analyze Amplitude Modulation</p>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Left Column: Controls & Analysis -->
+            <div class="left-col">
+                <!-- Settings Panel -->
+                <section class="glass-panel control-panel">
+                    <h2>Signal Parameters</h2>
+                    
+                    <div class="control-group">
+                        <h3>Carrier Signal ($c(t)$)</h3>
+                        <div class="slider-container">
+                            <label for="carrier-amp">Amplitude ($A_c$): <span id="ac-val">5</span> V</label>
+                            <input type="range" id="carrier-amp" min="1" max="10" step="0.1" value="5">
+                        </div>
+                        <div class="slider-container">
+                            <label for="carrier-freq">Frequency ($f_c$): <span id="fc-val">100</span> Hz</label>
+                            <input type="range" id="carrier-freq" min="10" max="500" step="10" value="100">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h3>Modulating / Message Signal ($m(t)$)</h3>
+                        <div class="slider-container">
+                            <label for="msg-amp">Amplitude ($A_m$): <span id="am-val">2.5</span> V</label>
+                            <input type="range" id="msg-amp" min="0" max="15" step="0.1" value="2.5">
+                        </div>
+                        <div class="slider-container">
+                            <label for="msg-freq">Frequency ($f_m$): <span id="fm-val">10</span> Hz</label>
+                            <input type="range" id="msg-freq" min="1" max="50" step="1" value="10">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Calculations & Analysis Panel -->
+                <section class="glass-panel analysis-panel">
+                    <h2>Analysis & Calculations</h2>
+                    
+                    <div id="overmod-warning" class="warning-banner hidden">
+                        ⚠️ Overmodulation Detected! Signal distortion will occur. ($\mu > 1$)
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Modulation Index ($\mu$)</div>
+                            <div class="stat-value" id="calc-mu">0.50</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Bandwidth (BW)</div>
+                            <div class="stat-value"><span id="calc-bw">20</span> Hz</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Carrier Power ($P_c$)</div>
+                            <div class="stat-value"><span id="calc-pc">12.50</span> W</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Sideband Power ($P_{sb}$)</div>
+                            <div class="stat-value"><span id="calc-psb">1.56</span> W</div>
+                        </div>
+                        <div class="stat-card total-power">
+                            <div class="stat-label">Total Power ($P_t$)</div>
+                            <div class="stat-value"><span id="calc-pt">14.06</span> W</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Voice Simulator Panel -->
+                <section class="glass-panel voice-panel">
+                    <h2>Voice AM Simulator</h2>
+                    <p>Convert your real-time voice into an AM signal.</p>
+                    <div class="voice-controls">
+                        <button id="start-voice-btn" class="primary-btn">Start Mic</button>
+                        <button id="stop-voice-btn" class="secondary-btn" disabled>Stop</button>
+                    </div>
+                    <canvas id="voice-canvas" height="60"></canvas>
+                </section>
+            </div>
+
+            <!-- Right Column: Visualizations & AI Tutor -->
+            <div class="right-col">
+                <!-- Waveform Graphs -->
+                <section class="glass-panel graphs-panel">
+                    <h2>Waveform Visualizations</h2>
+                    
+                    <div class="chart-container">
+                        <canvas id="messageChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="carrierChart"></canvas>
+                    </div>
+                    <div class="chart-container main-chart">
+                        <canvas id="amChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- AI Theory Tutor -->
+                <section class="glass-panel ai-tutor-panel">
+                    <h2>AI Theory Tutor</h2>
+                    <div class="chat-box" id="chat-box">
+                        <div class="message ai">
+                            Hello! I'm your AM Lab Assistant. Ask me anything about Amplitude Modulation theory, bandwidth, power calculations, or how to use this toolbox!
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="ai-input" placeholder="e.g. What is modulation index?" autocomplete="off">
+                        <button id="ai-send-btn">Ask</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
